@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="googlebot" content="noindex, nofollow">
   <title>Fresh Fish Fellows</title>
   <meta name="description" content="Fresh Fish Fellows.">
   <meta name="theme-color" content="#303E8F">
@@ -37,17 +39,18 @@
       min-height: 100vh;
       min-height: 100dvh;
       display: flex;
-      align-items: center;
-      justify-content: center;
+      flex-direction: column;
       padding: 2rem 1.5rem;
       font-family: 'Bebas Neue', system-ui, sans-serif;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
     main {
+      flex: 1;
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       gap: 2.5rem;
       text-align: center;
     }
@@ -65,6 +68,23 @@
       text-indent: 0.3em;
       text-transform: uppercase;
     }
+    footer {
+      text-align: center;
+      padding-top: 1rem;
+    }
+    footer a {
+      color: inherit;
+      text-decoration: none;
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      opacity: 0.5;
+      transition: opacity 0.2s ease;
+    }
+    footer a:hover,
+    footer a:focus-visible {
+      opacity: 1;
+    }
   </style>
 </head>
 <body>
@@ -80,5 +100,8 @@
     </svg>
     <h1 class="brand">Fresh Fish Fellows</h1>
   </main>
+  <footer>
+    <a href="/imprint/">Impressum</a>
+  </footer>
 </body>
 </html>
