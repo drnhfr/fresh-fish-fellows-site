@@ -44,6 +44,8 @@
       font-family: 'Bebas Neue', system-ui, sans-serif;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
+      touch-action: none;
+      overscroll-behavior: none;
     }
     main {
       flex: 1;
@@ -144,14 +146,20 @@
 
       if (typeof DeviceOrientationEvent !== 'undefined' &&
           typeof DeviceOrientationEvent.requestPermission === 'function') {
-        // iOS: gyro needs permission, which can only be requested from a tap
+        // iOS: gyro needs permission, and Safari only honors the request from
+        // a click/touchend gesture (pointerdown is not enough). Keep asking on
+        // every tap until we get a definitive answer.
         var ask = function () {
-          removeEventListener('pointerdown', ask);
           DeviceOrientationEvent.requestPermission().then(function (state) {
+            if (state === 'granted' || state === 'denied') {
+              removeEventListener('click', ask);
+              removeEventListener('touchend', ask);
+            }
             if (state === 'granted') addEventListener('deviceorientation', onOrient);
           }).catch(function () {});
         };
-        addEventListener('pointerdown', ask);
+        addEventListener('click', ask);
+        addEventListener('touchend', ask);
       } else {
         addEventListener('deviceorientation', onOrient);
       }
